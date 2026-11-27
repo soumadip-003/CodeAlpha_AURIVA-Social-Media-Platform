@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Post | AURIVA</title>
+    <script src="js/theme.js"></script>
+
+<link rel="stylesheet" href="css/theme.css">
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- CREATE POST CSS -->
+    <link rel="stylesheet" href="css/create-post.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================
+         AURIVA DYNAMIC SIDEBAR
+    ====================================== -->
+
+    <div id="sidebarMount"></div>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="topbar-label">YOUR CREATIVE SPACE</p>
+                <h1>Create Post</h1>
+            </div>
+
+            <a href="profile.html" class="profile-shortcut">
+
+                <span class="profile-avatar" id="topAvatar">
+                    A
+                </span>
+
+                <span id="topUsername">
+                    My Profile
+                </span>
+
+            </a>
+
+        </header>
+
+
+        <!-- =====================================
+             CREATE POST CONTAINER
+        ====================================== -->
+
+        <section class="create-container">
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    SHARE YOUR STORY
+                </span>
+
+                <h2>
+                    Every moment has a story.
+                </h2>
+
+                <p>
+                    Turn your thoughts and memories into something worth sharing.
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 CREATE POST FORM
+            ====================================== -->
+
+            <form
+                id="createPostForm"
+                enctype="multipart/form-data"
+            >
+
+                <div class="create-card">
+
+
+                    <!-- USER INFORMATION -->
+
+                    <div class="user-info">
+
+                        <div
+                            class="user-avatar"
+                            id="userAvatar"
+                        >
+                            A
+                        </div>
+
+                        <div class="user-details">
+
+                            <h3 id="userName">
+                                Your Name
+                            </h3>
+
+                            <p id="userHandle">
+                                @yourusername
+                            </p>
+
+                        </div>
+
+                        <span class="visibility-badge">
+
+                            <span>●</span>
+                            Public
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         CAPTION SECTION
+                    ====================================== -->
+
+                    <div class="caption-section">
+
+                        <label for="caption">
+                            Write a caption
+                        </label>
+
+                        <textarea
+                            id="caption"
+                            name="caption"
+                            maxlength="2200"
+                            placeholder="What's on your mind? Share your story..."
+                            rows="5"
+                        ></textarea>
+
+                        <div class="caption-footer">
+
+                            <span class="caption-hint">
+                                Express yourself with words.
+                            </span>
+
+                            <span class="character-count">
+
+                                <strong id="charCount">0</strong>/2200
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         IMAGE UPLOAD SECTION
+                    ====================================== -->
+
+                    <div class="upload-section">
+
+                        <div class="section-title">
+
+                            <div>
+
+                                <h3>
+                                    Add to your post
+                                </h3>
+
+                                <p>
+                                    Choose a photo to make your story special.
+                                </p>
+
+                            </div>
+
+                            <span class="image-symbol">
+                                ▧
+                            </span>
+
+                        </div>
+
+
+                        <!-- UPLOAD AREA -->
+
+                        <div
+                            class="upload-area"
+                            id="uploadArea"
+                        >
+
+                            <input
+                                type="file"
+                                id="imageInput"
+                                name="image"
+                                accept="image/jpeg,image/png,image/webp"
+                                hidden
+                            >
+
+
+                            <!-- UPLOAD PLACEHOLDER -->
+
+                            <div
+                                class="upload-placeholder"
+                                id="uploadPlaceholder"
+                            >
+
+                                <div class="upload-icon">
+                                    ↑
+                                </div>
+
+                                <h3>
+                                    Drop your image here
+                                </h3>
+
+                                <p>
+                                    or click below to browse your files
+                                </p>
+
+                                <button
+                                    type="button"
+                                    class="browse-btn"
+                                    id="browseBtn"
+                                >
+                                    Choose Image
+                                </button>
+
+                                <span class="upload-requirements">
+                                    JPG, PNG or WEBP · Maximum 5 MB
+                                </span>
+
+                            </div>
+
+
+                            <!-- IMAGE PREVIEW -->
+
+                            <div
+                                class="image-preview"
+                                id="imagePreview"
+                                hidden
+                            >
+
+                                <img
+                                    src=""
+                                    id="previewImage"
+                                    alt="Post image preview"
+                                >
+
+                                <div class="preview-overlay">
+
+                                    <span id="imageFileName">
+                                        Image selected
+                                    </span>
+
+                                    <div class="preview-actions">
+
+                                        <button
+                                            type="button"
+                                            id="changeImageBtn"
+                                        >
+                                            Change
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            id="removeImageBtn"
+                                            class="remove-btn"
+                                        >
+                                            Remove
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         FORM MESSAGE
+                    ====================================== -->
+
+                    <div
+                        class="form-message"
+                        id="formMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <!-- =====================================
+                         SUBMIT SECTION
+                    ====================================== -->
+
+                    <div class="submit-section">
+
+                        <p class="submit-note">
+
+                            <span>✦</span>
+
+                            Your post will be shared with the AURIVA community.
+
+                        </p>
+
+                        <button
+                            type="submit"
+                            class="publish-btn"
+                            id="publishBtn"
+                        >
+
+                            <span id="publishText">
+                                Publish Post
+                            </span>
+
+                            <span class="publish-arrow">
+                                →
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+
+            <!-- BOTTOM NOTE -->
+
+            <div class="bottom-note">
+
+                MADE WITH
+                <span>♥</span>
+                FOR THE AURIVA COMMUNITY
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/create-post.js"></script>
+
+</body>
+</html>

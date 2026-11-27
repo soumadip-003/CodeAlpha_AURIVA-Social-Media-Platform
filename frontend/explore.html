@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore | AURIVA</title>
+    <script src="js/theme.js"></script>
+
+<link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/explore.css">
+</head>
+
+<body>
+
+    <div id="sidebarMount" hidden></div>
+
+    <main class="explore-page">
+
+        <header class="explore-header">
+            <div>
+                <span class="explore-eyebrow">DISCOVER THE WORLD OF AURIVA</span>
+                <h1>Explore</h1>
+            </div>
+        </header>
+
+        <div class="feed-search">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="exploreSearch"
+                placeholder="Search posts, people or hashtags..."
+                autocomplete="off"
+            >
+            <button id="clearSearch" type="button">×</button>
+        </div>
+
+        <nav class="feed-tabs">
+            <button class="feed-tab active" data-tab="for-you">For You</button>
+            <button class="feed-tab" data-tab="posts">Posts</button>
+            <button class="feed-tab" data-tab="reels">Reels</button>
+        </nav>
+
+        <section class="feed-container">
+
+            <div id="feedLoading" class="feed-message">
+                <div class="feed-spinner"></div>
+                <p>Loading your feed...</p>
+            </div>
+
+            <div id="feedError" class="feed-message hidden">
+                <p id="feedErrorText">Unable to load posts.</p>
+                <button id="retryFeed">Try Again</button>
+            </div>
+
+            <div id="feedEmpty" class="feed-message hidden">
+                <div class="empty-symbol">✦</div>
+                <h3>Nothing here yet</h3>
+                <p>Try another search or check back later.</p>
+            </div>
+
+            <div id="postFeed"></div>
+
+            <div id="feedMore" class="feed-more hidden">
+                <div class="feed-spinner"></div>
+                <p>Discovering more...</p>
+            </div>
+
+            <div id="feedEnd" class="feed-end hidden">
+                You've reached the end for now.
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- COMMENTS MODAL -->
+
+    <div id="commentsModal" class="comments-modal hidden">
+
+        <div class="comments-backdrop" id="commentsBackdrop"></div>
+
+        <div class="comments-panel">
+
+            <div class="comments-header">
+                <h3>Comments</h3>
+                <button id="closeComments" type="button">×</button>
+            </div>
+
+
+
+<div id="likesList" class="likes-list">
+    <div class="likes-heading">Liked by</div>
+    <p class="likes-loading">Loading likes...</p>
+</div>
+
+            <div id="commentsList" class="comments-list"></div>
+
+            <form id="commentForm" class="comment-form">
+                <input
+                    type="text"
+                    id="commentInput"
+                    placeholder="Add a comment..."
+                    maxlength="500"
+                    required
+                >
+                <button type="submit">Post</button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <div id="feedToast" class="feed-toast"></div>
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/explore.js"></script>
+
+</body>
+</html>

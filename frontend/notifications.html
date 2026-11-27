@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | AURIVA</title>
+
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+>
+<script src="js/theme.js"></script>
+
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/notifications.css">
+</head>
+
+<body>
+
+    <div id="sidebarMount" hidden></div>
+
+    <main class="notifications-page">
+
+        <header class="notifications-header">
+            <div>
+                <span class="notifications-eyebrow">STAY CONNECTED WITH AURIVA</span>
+                <h1>Notifications</h1>
+                <p>See what's happening in your world.</p>
+            </div>
+
+            <button id="markAllRead" class="mark-all-btn" type="button">
+                <span>✓</span> Mark all as read
+            </button>
+        </header>
+
+        <section class="notification-summary">
+            <div class="summary-icon">✦</div>
+            <div>
+                <span class="summary-label">UNREAD NOTIFICATIONS</span>
+                <strong id="unreadCount">0</strong>
+            </div>
+        </section>
+
+        <nav class="notification-tabs">
+            <button class="notification-tab active" data-filter="all" type="button">
+                All
+                <span id="allCount">0</span>
+            </button>
+
+            <button class="notification-tab" data-filter="unread" type="button">
+                Unread
+                <span id="unreadTabCount">0</span>
+            </button>
+        </nav>
+
+        <section class="notifications-content">
+
+            <div id="notificationLoading" class="notification-state">
+                <div class="notification-spinner"></div>
+                <p>Loading notifications...</p>
+            </div>
+
+            <div id="notificationError" class="notification-state hidden">
+                <div class="state-symbol">!</div>
+                <h3>Something went wrong</h3>
+                <p id="notificationErrorText">Unable to load notifications.</p>
+                <button id="retryNotifications" type="button">Try Again</button>
+            </div>
+
+            <div id="notificationEmpty" class="notification-state hidden">
+                <div class="empty-notification-icon">✧</div>
+                <h3 id="emptyNotificationTitle">No notifications yet</h3>
+                <p id="emptyNotificationText">
+                    When someone interacts with you, you'll see it here.
+                </p>
+            </div>
+
+            <div id="notificationList" class="notification-list"></div>
+
+        </section>
+
+    </main>
+    <!-- POST DETAIL MODAL -->
+
+<div id="postModal" class="post-modal" hidden>
+
+    <div class="post-modal-overlay" id="postModalOverlay"></div>
+
+    <div class="post-modal-content">
+
+        <button
+            type="button"
+            id="closePostModal"
+            class="post-modal-close"
+            aria-label="Close post"
+        >
+            ×
+        </button>
+
+        <div id="postModalBody"></div>
+
+    </div>
+
+</div>
+
+    <div id="notificationToast" class="notification-toast"></div>
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

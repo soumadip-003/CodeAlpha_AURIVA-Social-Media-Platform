@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+
+    <title>Public Profile | AURIVA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/public-profile.css">
+</head>
+
+<body>
+
+    <div id="sidebarMount" hidden></div>
+
+    <main class="public-profile-container">
+
+        <!-- ==========================================
+             TOPBAR
+        =========================================== -->
+
+        <header class="public-profile-topbar">
+
+            <a href="index.html" class="public-profile-brand">
+                AURIVA
+            </a>
+
+            <a href="profile.html" class="back-profile-link">
+                My Profile
+            </a>
+
+        </header>
+
+
+        <!-- ==========================================
+             PUBLIC PROFILE CARD
+        =========================================== -->
+
+        <section class="public-profile-card">
+
+            <div class="public-cover">
+
+                <img
+                    id="publicCoverPicture"
+                    src=""
+                    alt="Cover Picture">
+
+            </div>
+
+            <div class="public-profile-details">
+
+                <!-- PROFILE PICTURE -->
+
+                <div class="public-profile-avatar">
+
+                    <img
+                        id="publicProfilePicture"
+                        src=""
+                        alt="Profile Picture">
+
+                    <div id="publicAvatarPlaceholder">
+                        U
+                    </div>
+
+                </div>
+
+
+                <!-- FOLLOW BUTTON -->
+
+                <div class="public-profile-actions">
+
+                    <button
+                        id="publicFollowButton"
+                        type="button">
+                        Follow
+                    </button>
+
+                </div>
+
+
+                <!-- USER INFORMATION -->
+
+                <div class="public-user-information">
+
+                    <h1 id="publicName">
+                        Loading...
+                    </h1>
+
+                    <p id="publicUsername">
+                        @username
+                    </p>
+
+                    <p id="publicBio">
+                        Loading profile...
+                    </p>
+
+                </div>
+
+
+                <!-- PROFILE STATS -->
+
+                <div class="public-profile-stats">
+
+                    <div class="public-stat">
+
+                        <strong id="publicPostsCount">
+                            0
+                        </strong>
+
+                        <span>Posts</span>
+
+                    </div>
+
+
+                    <button
+                        class="public-stat"
+                        id="publicFollowersButton"
+                        type="button">
+
+                        <strong id="publicFollowersCount">
+                            0
+                        </strong>
+
+                        <span>Followers</span>
+
+                    </button>
+
+
+                    <button
+                        class="public-stat"
+                        id="publicFollowingButton"
+                        type="button">
+
+                        <strong id="publicFollowingCount">
+                            0
+                        </strong>
+
+                        <span>Following</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             PUBLIC PROFILE POSTS / REELS TABS
+        =========================================== -->
+
+        <section class="public-content-section">
+
+            <!-- TAB NAVIGATION -->
+
+            <div class="public-profile-tabs">
+
+                <button
+                    type="button"
+                    class="public-profile-tab active"
+                    id="publicPostsTab"
+                    data-tab="posts">
+
+                    <span>Posts</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="public-profile-tab"
+                    id="publicReelsTab"
+                    data-tab="reels">
+
+                    <span>Reels</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- ======================================
+                 POSTS PANEL
+            ======================================= -->
+
+            <div
+                class="public-tab-panel active"
+                id="publicPostsPanel">
+
+                <div
+                    id="publicPostsContainer"
+                    class="public-posts-grid">
+
+                    <p class="public-loading">
+                        Loading posts...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 REELS PANEL
+            ======================================= -->
+
+            <div
+                class="public-tab-panel"
+                id="publicReelsPanel"
+                hidden>
+
+                <div
+                    id="publicReelsContainer"
+                    class="public-reels-grid">
+
+                    <p class="public-loading">
+                        Loading reels...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             PROFILE MESSAGE
+        =========================================== -->
+
+        <div
+            id="publicProfileMessage"
+            class="public-profile-message">
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOLLOWERS / FOLLOWING MODAL
+    =========================================== -->
+
+    <div
+        id="publicFollowModal"
+        class="public-follow-modal">
+
+        <div class="public-follow-modal-content">
+
+            <div class="public-follow-modal-header">
+
+                <h3 id="publicFollowModalTitle">
+                    Followers
+                </h3>
+
+                <button
+                    id="closePublicFollowModal"
+                    type="button"
+                    aria-label="Close">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="publicFollowList"
+                class="public-follow-list">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         PUBLIC POST DETAIL MODAL
+    =========================================== -->
+
+    <div
+        id="publicPostModal"
+        class="post-modal"
+        hidden>
+
+        <div
+            class="post-modal-overlay"
+            id="publicPostModalOverlay">
+        </div>
+
+
+        <div class="post-modal-content">
+
+            <button
+                type="button"
+                id="closePublicPostModal"
+                class="post-modal-close"
+                aria-label="Close post">
+
+                ×
+
+            </button>
+
+
+            <div id="publicPostModalBody"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/public-profile.js"></script>
+
+</body>
+
+</html>

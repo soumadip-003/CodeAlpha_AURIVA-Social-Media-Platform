@@ -1,0 +1,310 @@
+/* ==========================================
+   AURIVA GLOBAL THEME VARIABLES
+========================================== */
+
+:root {
+    color-scheme: dark;
+
+    --black: #101010;
+    --dark: #171717;
+    --card: #1c1c1c;
+
+    --gold: #d9b76f;
+    --gold-light: #e8ce91;
+
+    --ivory: #f5f1e8;
+    --muted: #aaa49a;
+
+    --border: rgba(217, 183, 111, 0.15);
+    --red: #e47c7c;
+
+    --page-bg: var(--black);
+    --surface-bg: var(--dark);
+    --card-bg: var(--card);
+    --text-primary: var(--ivory);
+    --text-secondary: var(--muted);
+    --input-bg: #111111;
+}
+
+/* ==========================================
+   LIGHT THEME
+========================================== */
+
+html.light-theme {
+    color-scheme: light;
+
+    --black: #f5f1e8;
+    --dark: #ffffff;
+    --card: #ffffff;
+
+    --ivory: #24211c;
+    --muted: #777168;
+
+    --border: rgba(120, 96, 48, 0.2);
+
+    --page-bg: #f5f1e8;
+    --surface-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: #24211c;
+    --text-secondary: #777168;
+    --input-bg: #faf8f2;
+}
+
+/* ==========================================
+   GLOBAL PAGE THEME
+========================================== */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text-primary);
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Common backgrounds */
+
+.card,
+.settings-card,
+.sidebar,
+.settings-navigation,
+.post-card,
+.profile-card,
+.modal-content,
+.dropdown-menu {
+    background-color: var(--surface-bg);
+    border-color: var(--border);
+}
+
+/* Common text */
+
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+label {
+    transition: color 0.2s ease;
+}
+
+/* Inputs */
+
+input,
+textarea,
+select {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* ==========================================
+   AURIVA — GLOBAL LIGHT THEME FIX
+   Messages + Reels
+========================================== */
+
+html.light-theme {
+
+    /* Main content colors */
+    --reel-bg: #f5f1e8;
+    --page-bg: #f5f1e8;
+    --surface-bg: #ffffff;
+    --card-bg: #ffffff;
+
+    --text-primary: #24211c;
+    --text-secondary: #777168;
+
+    --light-border: rgba(120, 96, 48, 0.2);
+}
+
+/* ==========================================
+   REELS — LIGHT MODE
+========================================== */
+
+html.light-theme .reels-page,
+html.light-theme #reelsContainer,
+html.light-theme #reelsContainer .reel-card {
+    background: #f5f1e8 !important;
+    color: #24211c;
+}
+
+/* Reel video must remain black */
+html.light-theme #reelsContainer .reel-video {
+    background: #080808;
+}
+
+/* Reel user information */
+html.light-theme #reelsContainer .reel-username,
+html.light-theme #reelsContainer .reel-caption,
+html.light-theme #reelsContainer .reel-caption-text {
+    color: #24211c;
+}
+
+html.light-theme #reelsContainer .reel-caption-toggle {
+    color: #94743b !important;
+}
+
+html.light-theme #reelsContainer .reel-action {
+    color: #24211c;
+}
+
+html.light-theme #reelsContainer .reel-action.liked {
+    color: #ff5575;
+}
+
+html.light-theme #reelsContainer .reel-delete-btn {
+    color: #d94f4f;
+}
+
+/* Reels upload and comments modals */
+html.light-theme .reel-upload-content,
+html.light-theme .reel-comments-content {
+    background: #ffffff !important;
+    color: #24211c;
+    border-color: var(--light-border);
+}
+
+html.light-theme .reel-upload-content label,
+html.light-theme .reel-comments-header button,
+html.light-theme .reel-comment-text,
+html.light-theme .reel-comment-text strong,
+html.light-theme .reel-reply-body,
+html.light-theme .reel-reply-body strong {
+    color: #24211c;
+}
+
+html.light-theme .reel-comments-header {
+    border-color: var(--light-border);
+}
+
+html.light-theme .reel-reply-form input,
+html.light-theme .reel-comment-form input,
+html.light-theme .reel-upload-content input,
+html.light-theme .reel-upload-content textarea {
+    background: #f5f1e8 !important;
+    color: #24211c !important;
+    border-color: var(--light-border) !important;
+}
+
+html.light-theme .reel-comment-form {
+    background: #ffffff;
+    border-color: var(--light-border);
+}
+
+/* ==========================================
+   MESSAGES — LIGHT MODE
+========================================== */
+
+html.light-theme .messages-page {
+    background: #f5f1e8 !important;
+    color: #24211c;
+}
+
+html.light-theme .messages-inbox,
+html.light-theme .messages-chat,
+html.light-theme .chat-header,
+html.light-theme .message-input-area {
+    background: #f5f1e8 !important;
+}
+
+html.light-theme .messages-inbox-header,
+html.light-theme .chat-header,
+html.light-theme .message-input-area {
+    border-color: var(--light-border);
+}
+
+/* Inbox heading */
+html.light-theme .messages-inbox-header h2,
+html.light-theme .conversation-name,
+html.light-theme .chat-user-details h3,
+html.light-theme .empty-chat-state h2 {
+    color: #24211c;
+}
+
+/* Conversation list */
+html.light-theme .conversation-item {
+    color: #24211c;
+    border-color: var(--light-border);
+}
+
+html.light-theme .conversation-item:hover {
+    background: #eee8da;
+}
+
+html.light-theme .conversation-item.active {
+    background: #e9e0cd;
+}
+
+/* Search fields */
+html.light-theme .messages-search input,
+html.light-theme #newMessageSearch,
+html.light-theme .message-input-area input[type="text"] {
+    background: #ffffff !important;
+    color: #24211c !important;
+    border-color: var(--light-border);
+}
+
+html.light-theme .messages-search input::placeholder,
+html.light-theme .message-input-area input::placeholder {
+    color: #888174;
+}
+
+/* Empty chat */
+html.light-theme .empty-chat-icon {
+    background: #ffffff;
+}
+
+html.light-theme .empty-chat-state p {
+    color: #777168;
+}
+
+/* Received messages */
+html.light-theme .message-row.received .message-bubble {
+    background: #ffffff;
+    color: #24211c;
+    border-color: var(--light-border);
+}
+
+/* Sent messages retain gold design */
+html.light-theme .message-row.sent .message-bubble {
+    background: #c5a56c;
+    color: #100e0a;
+}
+
+/* New message modal */
+html.light-theme .new-message-content {
+    background: #ffffff;
+    border-color: var(--light-border);
+}
+
+html.light-theme .new-message-header {
+    border-color: var(--light-border);
+}
+
+html.light-theme .new-message-header h2,
+html.light-theme .new-message-user {
+    color: #24211c;
+}
+
+html.light-theme .new-message-user:hover {
+    background: #f0eadf;
+}
+
+/* ==========================================
+   SIDEBAR — KEEP ORIGINAL DARK DESIGN
+========================================== */
+
+html.light-theme .sidebar {
+    background: #101010 !important;
+    color: #f5f1e8 !important;
+}

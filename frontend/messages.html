@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+
+    <title>Messages | AURIVA</title>
+
+    <!-- Global Theme Script -->
+    <script src="js/theme.js"></script>
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- Messages Styles -->
+    <link rel="stylesheet" href="css/messages.css">
+
+    <!-- Global Theme CSS - Keep Last -->
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+    <!-- EXISTING SIDEBAR -->
+    <div id="sidebarMount" hidden></div>
+
+    <!-- MESSAGES PAGE -->
+    <main class="messages-page">
+
+        <!-- LEFT: INBOX -->
+        <section class="messages-inbox">
+
+            <div class="messages-inbox-header">
+
+                <h2>Messages</h2>
+
+                <button
+                    type="button"
+                    id="newMessageButton"
+                    class="new-message-button"
+                    title="New Message">
+                    ✎
+                </button>
+
+            </div>
+
+            <!-- SEARCH USERS / CONVERSATIONS -->
+            <div class="messages-search">
+
+                <input
+                    type="text"
+                    id="messageSearchInput"
+                    placeholder="Search messages..."
+                    autocomplete="off">
+
+            </div>
+
+            <!-- CONVERSATION LIST -->
+            <div
+                id="conversationList"
+                class="conversation-list">
+
+                <div class="messages-loading">
+                    Loading conversations...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT: CHAT WINDOW -->
+        <section class="messages-chat" id="messagesChat">
+
+            <!-- EMPTY CHAT STATE -->
+            <div
+                id="emptyChatState"
+                class="empty-chat-state">
+
+                <div class="empty-chat-icon">
+                    <span>✉</span>
+                </div>
+
+                <h2>Your Messages</h2>
+
+                <p>
+                    Send private messages to your friends on AURIVA.
+                </p>
+
+                <button
+                    type="button"
+                    id="startNewMessageButton">
+                    Send Message
+                </button>
+
+            </div>
+
+
+            <!-- ACTIVE CHAT -->
+            <div
+                id="activeChat"
+                class="active-chat"
+                hidden>
+
+                <!-- CHAT HEADER -->
+                <header class="chat-header">
+
+                    <div class="chat-user-info">
+
+                        <img
+                            id="chatUserAvatar"
+                            src=""
+                            alt="User">
+
+                        <div class="chat-user-details">
+
+                            <h3 id="chatUserName">
+                                Username
+                            </h3>
+
+                            <p id="chatUserStatus">
+                                Offline
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="chatOptionsButton"
+                        class="chat-options-button">
+                        ⋮
+                    </button>
+
+                </header>
+
+
+                <!-- MESSAGES -->
+                <div
+                    id="chatMessages"
+                    class="chat-messages">
+
+                    <div class="messages-loading">
+                        Loading messages...
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE INPUT -->
+                <form
+                    id="messageForm"
+                    class="message-input-area">
+
+                    <button
+                        type="button"
+                        id="attachImageButton"
+                        class="chat-attach-button"
+                        title="Attach Image">
+                        +
+                    </button>
+
+                    <input
+                        type="file"
+                        id="messageImageInput"
+                        accept="image/*"
+                        hidden>
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Write a message..."
+                        maxlength="5000"
+                        autocomplete="off">
+
+                    <button
+                        type="submit"
+                        id="sendMessageButton"
+                        class="send-message-button">
+                        Send
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- NEW MESSAGE MODAL -->
+    <div
+        id="newMessageModal"
+        class="new-message-modal"
+        hidden>
+
+        <div class="new-message-overlay"></div>
+
+        <div class="new-message-content">
+
+            <div class="new-message-header">
+
+                <h2>New Message</h2>
+
+                <button
+                    type="button"
+                    id="closeNewMessageModal">
+                    ×
+                </button>
+
+            </div>
+
+            <input
+                type="text"
+                id="newMessageSearch"
+                placeholder="Search by username...">
+
+            <div
+                id="newMessageUsers"
+                class="new-message-users">
+
+                <p>Search for people to message.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SAME EXISTING SIDEBAR SCRIPT -->
+    <script src="js/sidebar.js"></script>
+
+    <!-- MESSAGES SCRIPT -->
+    <script src="js/messages.js"></script>
+
+</body>
+</html>

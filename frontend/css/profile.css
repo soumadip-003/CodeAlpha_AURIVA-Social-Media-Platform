@@ -1,0 +1,2234 @@
+
+/* ==========================================
+   AURIVA - PROFILE PAGE
+   MIDNIGHT BLACK + CHAMPAGNE GOLD
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #101010;
+    --dark: #171717;
+    --card: #1c1c1c;
+    --gold: #d9b76f;
+    --gold-light: #e8ce91;
+    --ivory: #f5f1e8;
+    --muted: #aaa49a;
+    --border: rgba(217, 183, 111, 0.18);
+    --danger: #e36b6b;
+}
+
+body {
+    background: var(--black);
+    color: var(--ivory);
+    font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   TOPBAR
+========================================== */
+
+.topbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(16, 16, 16, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ivory);
+    text-decoration: none;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.logout-btn {
+    padding: 10px 19px;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.profile-container {
+    max-width: 1050px;
+    width: 90%;
+    margin: 45px auto;
+    min-height: 500px;
+}
+
+.status-message {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+}
+
+.error-message {
+    color: var(--danger);
+}
+
+/* ==========================================
+   PROFILE COVER
+========================================== */
+
+.profile-cover {
+    height: 230px;
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(217, 183, 111, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #242019, #151515, #292218);
+    border: 1px solid var(--border);
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-cover::before {
+    content: "AURIVA";
+    position: absolute;
+    right: 7%;
+    top: 25px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 12vw, 130px);
+    letter-spacing: 15px;
+    color: rgba(217, 183, 111, 0.045);
+}
+
+.cover-label {
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ==========================================
+   PROFILE MAIN
+========================================== */
+
+.profile-main {
+    padding: 0 45px 45px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 25px;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.avatar-wrapper {
+    width: 135px;
+    height: 135px;
+    flex-shrink: 0;
+    margin-top: -65px;
+    position: relative;
+    border: 5px solid var(--dark);
+    border-radius: 50%;
+    background: var(--card);
+}
+
+.avatar-wrapper img,
+.avatar-fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.avatar-wrapper img {
+    object-fit: cover;
+}
+
+.avatar-fallback {
+    display: grid;
+    place-items: center;
+    background: #29251e;
+    color: var(--gold);
+    font-family: "Playfair Display", serif;
+    font-size: 55px;
+}
+
+.camera-button {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    width: 33px;
+    height: 33px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--black);
+    cursor: pointer;
+    border: 3px solid var(--dark);
+    transition: 0.3s;
+}
+
+.camera-button:hover {
+    transform: scale(1.1);
+}
+
+.profile-heading {
+    flex: 1;
+    padding-bottom: 5px;
+    min-width: 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.profile-heading h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    overflow-wrap: anywhere;
+}
+
+.username {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.edit-btn {
+    padding: 11px 22px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    border-radius: 4px;
+    transition: 0.3s;
+    margin-bottom: 8px;
+}
+
+.edit-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* ==========================================
+   PROFILE STATS
+========================================== */
+
+.profile-stats {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-item strong {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.stat-item span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 35px;
+    background: var(--border);
+}
+
+/* ==========================================
+   BIO
+========================================== */
+
+.profile-bio-section {
+    padding: 27px 0 15px;
+}
+
+.profile-bio-section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.profile-bio-section p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.profile-bio-section .email-text {
+    margin-top: 10px;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.profile-extra {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+}
+
+.gold-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+/* ==========================================
+   MY POSTS SECTION
+========================================== */
+
+.my-posts-section {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.posts-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.posts-section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+}
+
+.posts-total {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.posts-total strong {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.posts-status {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.posts-error {
+    color: var(--danger);
+}
+
+/* ==========================================
+   POSTS GRID
+========================================== */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.post-card {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #24221e;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.post-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.post-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.post-text-preview {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at top right, #3c3220, transparent 60%),
+        linear-gradient(145deg, #29251f, #141414);
+    color: var(--ivory);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(12px, 2vw, 17px);
+    line-height: 1.5;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.post-card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.66);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.post-card:hover .post-card-overlay {
+    opacity: 1;
+}
+
+.post-overlay-stat {
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.post-overlay-stat span {
+    margin-right: 5px;
+}
+
+/* ==========================================
+   EMPTY POSTS
+========================================== */
+
+.empty-posts {
+    text-align: center;
+    padding: 55px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 7px;
+}
+
+.empty-posts-icon {
+    color: var(--gold);
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-posts h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.empty-posts p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 350px;
+    margin: auto;
+}
+
+/* ==========================================
+   POST DETAIL MODAL
+========================================== */
+
+.post-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.post-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.post-modal-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: #1c1c1c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.post-modal-close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 28px;
+    z-index: 3;
+}
+
+.post-detail-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 15px 0;
+    border-radius: 5px;
+    background: #101010;
+}
+
+.post-detail-caption {
+    color: var(--ivory);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 15px 0;
+}
+
+.post-detail-meta {
+    display: flex;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.post-detail-date {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   DELETE POST BUTTON
+========================================== */
+
+.delete-post-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid rgba(227, 107, 107, 0.5);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.delete-post-btn:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* ==========================================
+   EDIT PROFILE FORM
+========================================== */
+
+.edit-section {
+    margin-top: 35px;
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.close-btn {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.edit-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-section label {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 13px 0 8px;
+}
+
+.edit-section input,
+.edit-section textarea {
+    width: 100%;
+    padding: 13px;
+    color: var(--ivory);
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+}
+
+.edit-section input:focus,
+.edit-section textarea:focus {
+    border-color: var(--gold);
+}
+
+.edit-section textarea {
+    resize: vertical;
+}
+
+.character-count {
+    text-align: right;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-btn,
+.save-btn {
+    padding: 12px 20px;
+    border-radius: 4px;
+}
+
+.cancel-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.save-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+    font-weight: 700;
+}
+
+.save-btn:hover {
+    background: var(--gold-light);
+}
+
+/* ==========================================
+   MESSAGE BOX
+========================================== */
+
+.message-box {
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 4px;
+    font-size: 13px;
+    text-align: center;
+    background: rgba(217, 183, 111, 0.1);
+    color: var(--gold);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #777;
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        padding: 13px 5%;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .top-actions {
+        gap: 12px;
+    }
+
+    .back-link {
+        font-size: 11px;
+    }
+
+    .logout-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .profile-container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .profile-cover {
+        height: 160px;
+    }
+
+    .profile-main {
+        padding: 0 20px 30px;
+    }
+
+    .profile-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .avatar-wrapper {
+        width: 105px;
+        height: 105px;
+        margin-top: -48px;
+    }
+
+    .avatar-fallback {
+        font-size: 42px;
+    }
+
+    .profile-heading {
+        flex-basis: calc(100% - 125px);
+    }
+
+    .profile-heading h1 {
+        font-size: 23px;
+    }
+
+    .edit-btn {
+        margin: 5px 0 0;
+        width: 100%;
+    }
+
+    .profile-stats {
+        gap: 25px;
+    }
+
+    .posts-grid {
+        gap: 7px;
+    }
+
+    .post-card-overlay {
+        gap: 10px;
+    }
+
+    .post-overlay-stat {
+        font-size: 11px;
+    }
+
+    .post-modal-content {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .back-link {
+        display: none;
+    }
+
+    .profile-main {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .posts-grid {
+        gap: 5px;
+    }
+
+    .post-text-preview {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .posts-section-heading h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==========================================
+   FOLLOWERS & FOLLOWING
+========================================== */
+
+.stat-clickable {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.stat-clickable:hover strong {
+    color: #d9b76f;
+}
+
+.stat-clickable:hover {
+    transform: translateY(-2px);
+}
+
+.stat-clickable:focus-visible {
+    outline: 2px solid #d9b76f;
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+/* FOLLOW MODAL */
+
+.follow-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.follow-modal[hidden] {
+    display: none !important;
+}
+
+.follow-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(7px);
+}
+
+.follow-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #111;
+    border: 1px solid rgba(217, 183, 111, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+    animation: followModalOpen 0.25s ease;
+}
+
+@keyframes followModalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* MODAL HEADER */
+
+.follow-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.follow-modal-header h2 {
+    margin: 5px 0 0;
+    color: #f5f0e6;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+}
+
+.follow-modal-close {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(217, 183, 111, 0.35);
+    border-radius: 50%;
+    background: transparent;
+    color: #d9b76f;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.follow-modal-close:hover {
+    background: #d9b76f;
+    color: #111;
+}
+
+/* FOLLOW LIST */
+
+.follow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 12px;
+}
+
+.follow-user {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.follow-user-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #25211a;
+    border: 1px solid rgba(217, 183, 111, 0.5);
+    color: #d9b76f;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.follow-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.follow-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.follow-user-info h3 {
+    margin: 0 0 4px;
+    color: #f5f0e6;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.follow-user-info p {
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+}
+
+.follow-list-status {
+    padding: 35px 10px;
+    color: #aaa;
+    text-align: center;
+    font-size: 14px;
+}
+
+.follow-list-error {
+    color: #ff7777;
+}
+
+.follow-list-empty {
+    padding: 35px 10px;
+    text-align: center;
+}
+
+.follow-list-empty h3 {
+    color: #f5f0e6;
+    margin: 12px 0 7px;
+}
+
+.follow-list-empty p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.follow-list:empty {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .follow-modal {
+        padding: 12px;
+    }
+
+    .follow-modal-content {
+        padding: 20px;
+        max-height: 85vh;
+    }
+
+    .follow-modal-header h2 {
+        font-size: 22px;
+    }
+
+    .follow-user-avatar {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* ==========================================
+   FOLLOW / UNFOLLOW BUTTON
+========================================== */
+
+.follow-action-btn {
+    min-width: 95px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+}
+
+.follow-action-btn.is-follow {
+    background: #d9b76f;
+    color: #111;
+    border: 1px solid #d9b76f;
+}
+
+.follow-action-btn.is-follow:hover {
+    background: #f0d69c;
+    border-color: #f0d69c;
+}
+
+.follow-action-btn.is-following {
+    background: transparent;
+    color: #d9b76f;
+    border: 1px solid rgba(217, 183, 111, 0.5);
+}
+
+.follow-action-btn.is-following:hover {
+    background: rgba(255, 80, 80, 0.12);
+    color: #ff7777;
+    border-color: #ff7777;
+}
+
+.follow-action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .follow-action-btn {
+        min-width: 78px;
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    .follow-user {
+        gap: 9px;
+    }
+}
+
+/* ==========================================
+   DISCOVER PEOPLE
+========================================== */
+
+.discover-section {
+    margin-top: 45px;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(217, 183, 111, 0.18);
+    border-radius: 12px;
+}
+
+.discover-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.discover-heading h2 {
+    margin: 5px 0 0;
+    color: #f5f0e6;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+}
+
+.discover-icon {
+    color: #d9b76f;
+    font-size: 30px;
+}
+
+.user-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: #0b0b0b;
+    border: 1px solid rgba(217, 183, 111, 0.3);
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.user-search-box:focus-within {
+    border-color: #d9b76f;
+    box-shadow: 0 0 15px rgba(217, 183, 111, 0.08);
+}
+
+.search-icon {
+    color: #d9b76f;
+    font-size: 23px;
+}
+
+.user-search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #f5f0e6;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+}
+
+.user-search-box input::placeholder {
+    color: #777;
+}
+
+.clear-search-btn {
+    border: none;
+    background: transparent;
+    color: #d9b76f;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.user-search-status {
+    padding: 20px 5px;
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+}
+
+.search-error {
+    color: #ff7777;
+}
+
+.user-search-empty {
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.user-search-empty h3 {
+    color: #f5f0e6;
+    margin: 10px 0 5px;
+}
+
+.user-search-empty p {
+    color: #999;
+    font-size: 13px;
+}
+
+.user-search-results {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+}
+
+.search-user-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.search-user-avatar {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 1px solid rgba(217, 183, 111, 0.5);
+    background: #25211a;
+    color: #d9b76f;
+    font-weight: 700;
+}
+
+.search-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-user-info h3 {
+    margin: 0 0 4px;
+    color: #f5f0e6;
+    font-size: 14px;
+}
+
+.search-user-info p {
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .discover-section {
+        padding: 19px;
+    }
+
+    .discover-heading h2 {
+        font-size: 22px;
+    }
+
+    .search-user-item {
+        gap: 9px;
+    }
+
+    .search-user-avatar {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ==========================================
+   AURIVA POST MODAL DESIGN FIX
+========================================== */
+
+.post-detail-content {
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.post-detail-caption {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #f5f0e8;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.post-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    border-radius: 8px;
+}
+
+.post-detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 15px 0;
+    margin: 0 0 12px;
+    border-top: 1px solid rgba(197, 164, 109, 0.25);
+    border-bottom: 1px solid rgba(197, 164, 109, 0.25);
+    color: #c5a46d;
+    font-size: 14px;
+}
+
+.post-detail-date {
+    color: #aaa;
+    font-size: 12px;
+    margin: 12px 0 22px;
+}
+
+.post-detail-likes,
+.post-detail-comments {
+    margin-top: 22px;
+}
+
+.post-detail-likes h3,
+.post-detail-comments h3 {
+    color: #f5f0e8;
+    font-size: 19px;
+    margin: 0 0 14px;
+}
+
+.post-liked-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.post-liked-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.post-liked-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-liked-info strong {
+    color: #f5f0e8;
+    font-size: 14px;
+}
+
+.post-liked-info p {
+    color: #aaa;
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+.post-detail-comment {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.post-detail-comment strong {
+    color: #c5a46d;
+    font-size: 14px;
+}
+
+.post-detail-comment p {
+    color: #f5f0e8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.delete-post-btn {
+    width: 100%;
+    margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+    .post-detail-content {
+        padding: 15px;
+    }
+
+    .post-detail-meta {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .post-detail-image {
+        max-height: 350px;
+    }
+}
+
+/* ==========================================
+   AURIVA - POST MODAL OVERFLOW FIX
+========================================== */
+
+.post-modal-content {
+    width: 100%;
+    max-width: 620px;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.post-detail-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.post-detail-content * {
+    box-sizing: border-box;
+}
+
+.post-detail-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   COMMENT MAIN LAYOUT
+========================================== */
+
+.post-detail-comments {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.post-detail-comment {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(217, 183, 111, 0.13);
+}
+
+.post-comment-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Commenter's profile picture */
+
+.post-comment-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    flex: 0 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #30291e;
+    border: 1px solid rgba(217, 183, 111, 0.5);
+    color: #d9b76f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.post-comment-avatar img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Comment text */
+
+.post-comment-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.post-comment-content strong {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.post-comment-content p {
+    color: var(--ivory);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* ==========================================
+   COMMENT ACTIONS
+========================================== */
+
+.post-comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 7px;
+}
+
+.post-comment-actions small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.post-comment-actions button,
+.post-reply-toggle {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s ease;
+}
+
+.post-comment-actions button:hover,
+.post-reply-toggle:hover {
+    color: var(--gold-light);
+    background: rgba(217, 183, 111, 0.1);
+}
+
+/* ==========================================
+   REPLY FORM
+========================================== */
+
+.post-reply-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.post-reply-form[hidden] {
+    display: none !important;
+}
+
+.post-reply-form input,
+.post-comment-form input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    background: #111;
+    border: 1px solid rgba(217, 183, 111, 0.25);
+    border-radius: 7px;
+    outline: none;
+    color: var(--ivory);
+    font-size: 13px;
+}
+
+.post-reply-form input:focus,
+.post-comment-form input:focus {
+    border-color: var(--gold);
+}
+
+.post-reply-form input::placeholder,
+.post-comment-form input::placeholder {
+    color: #888;
+}
+
+.post-reply-form button,
+.post-comment-form button {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 0 15px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    background: var(--gold);
+    color: #101010;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.post-reply-form button:hover,
+.post-comment-form button:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+.post-reply-form button:disabled,
+.post-comment-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   REPLIES
+========================================== */
+
+.post-replies-list {
+    margin: 12px 0 0 48px;
+    padding-left: 13px;
+    border-left: 2px solid rgba(217, 183, 111, 0.25);
+    min-width: 0;
+}
+
+.post-reply-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 0;
+    width: 100%;
+    min-width: 0;
+}
+
+.post-reply-avatar {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    flex: 0 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #30291e;
+    border: 1px solid rgba(217, 183, 111, 0.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.post-reply-avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.post-reply-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.post-reply-content strong {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.post-reply-content p {
+    color: var(--ivory);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.post-reply-content small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ==========================================
+   ADD COMMENT FORM
+========================================== */
+
+.post-comment-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .post-modal {
+        padding: 10px;
+    }
+
+    .post-modal-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 14px;
+    }
+
+    .post-detail-content {
+        padding: 5px;
+    }
+
+    .post-comment-avatar {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        max-width: 34px;
+        min-height: 34px;
+        max-height: 34px;
+        flex-basis: 34px;
+    }
+
+    .post-replies-list {
+        margin-left: 35px;
+        padding-left: 9px;
+    }
+
+    .post-reply-form,
+    .post-comment-form {
+        gap: 6px;
+    }
+
+    .post-reply-form button,
+    .post-comment-form button {
+        padding: 0 10px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   LIKED BY - AVATAR ALIGNMENT FIX
+========================================== */
+
+.post-liked-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.post-liked-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    flex: 0 0 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: 50%;
+
+    background: #29251e;
+    border: 1px solid rgba(217, 183, 111, 0.5);
+
+    color: #d9b76f;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.post-liked-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.post-liked-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.post-liked-info strong {
+    display: block;
+    color: #f5f0e8;
+    font-size: 14px;
+}
+
+.post-liked-info p {
+    margin-top: 4px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* ==========================================
+   AURIVA — INSTAGRAM STYLE PROFILE POST GRID
+========================================== */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+}
+
+.post-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 0;
+    background: #151515;
+}
+
+.post-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Text-only posts */
+.post-text-preview {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Hover overlay */
+.post-card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.post-card:hover .post-card-overlay {
+    opacity: 1;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .posts-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+    }
+}
+/* ==========================================
+   AURIVA - FULL IMAGE INSIDE CENTERED CARD
+========================================== */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    align-items: start;
+}
+
+/* Fixed size post card */
+.post-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #151515;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+/* Show complete image at the exact center */
+.post-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+}
+
+/* Text-only post */
+.post-text-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+/* Hover overlay */
+.post-card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.post-card:hover .post-card-overlay {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .posts-grid {
+        gap: 2px;
+    }
+}
+/* ==========================================
+   AURIVA - PROFILE TABS
+========================================== */
+
+.profile-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    margin-top: 35px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 19px 8px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.profile-tab span {
+    font-size: 17px;
+}
+
+.profile-tab:hover,
+.profile-tab.active {
+    color: var(--gold);
+}
+
+.profile-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.profile-tab:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.profile-tab-panel {
+    display: none;
+    margin-top: 0;
+}
+
+.profile-tab-panel.active {
+    display: block;
+}
+
+/* Keep the existing posts heading spacing */
+.profile-tab-panel .posts-section-heading {
+    margin-top: 28px;
+}
+
+/* Reel video cards */
+
+.reel-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #090909;
+    border: 1px solid var(--border);
+}
+
+.reel-card video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #090909;
+}
+
+.reel-card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.8)
+    );
+    pointer-events: none;
+}
+
+.reel-card-caption {
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.reel-card-stats {
+    color: var(--gold-light);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+    .profile-tabs {
+        gap: 25px;
+    }
+
+    .profile-tab {
+        padding: 16px 5px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .reel-card-overlay {
+        padding: 7px;
+    }
+
+    .reel-card-caption {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .profile-tabs {
+        gap: 15px;
+    }
+}
+
+/* ==========================================
+   SAVED POSTS + REELS
+========================================== */
+
+.saved-post-card,
+.saved-reel-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.saved-item-type {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+
+    padding: 5px 10px;
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: #d4af37;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.saved-remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s ease;
+}
+
+.saved-remove-btn:hover {
+    background: #d4af37;
+    color: #111;
+    transform: scale(1.08);
+}
+
+.saved-reel-card .reel-card-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.saved-reel-card .reel-card-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 12px;
+
+    color: #fff;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+    );
+
+    pointer-events: none;
+}
+
+.saved-reel-card .reel-card-caption {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 45px;
+
+    color: #fff;
+    font-size: 12px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    pointer-events: none;
+}

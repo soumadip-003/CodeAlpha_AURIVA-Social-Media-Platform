@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | AURIVA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+        <script src="js/theme.js"></script>
+
+<link rel="stylesheet" href="css/theme.css">
+
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+    <div id="sidebarMount" ></div>
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">A</span>
+            <span>AURIVA</span>
+        </a>
+
+        <div class="top-actions">
+            <a href="index.html" class="back-link">Back to Home</a>
+
+            <button id="logoutBtn" class="logout-btn" type="button">
+                Logout ↗
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN PROFILE -->
+
+    <main class="profile-container">
+
+        <div id="loadingState" class="status-message">
+            Loading your profile...
+        </div>
+
+        <div id="errorState" class="status-message error-message" hidden></div>
+
+
+        <section id="profileContent" hidden>
+
+            <!-- COVER -->
+
+            <div class="profile-cover">
+                <span class="cover-label">AURIVA MEMBER</span>
+            </div>
+
+
+            <div class="profile-main">
+
+                <!-- PROFILE HEADER -->
+
+                <div class="profile-header">
+
+                    <div class="avatar-wrapper">
+
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+
+                        <div id="avatarFallback" class="avatar-fallback">
+                            A
+                        </div>
+
+                        <label for="profilePictureInput" class="camera-button" title="Change profile picture">
+                            ✎
+                        </label>
+
+                        <input type="file" id="profilePictureInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+                    </div>
+
+
+                    <div class="profile-heading">
+
+                        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+
+                        <h1 id="profileName">Loading...</h1>
+
+                        <p id="profileUsername" class="username">
+                            @username
+                        </p>
+
+                    </div>
+
+
+                    <button id="editProfileBtn" class="edit-btn" type="button">
+                        Edit Profile
+                    </button>
+
+                </div>
+
+
+                <!-- PROFILE STATS -->
+
+                <div class="profile-stats">
+
+                    <button type="button" class="stat-item stat-clickable" id="followersBtn"
+                        aria-label="View followers">
+                        <strong id="followersCount">0</strong>
+                        <span>Followers</span>
+                    </button>
+
+                    <div class="stat-divider"></div>
+
+                    <button type="button" class="stat-item stat-clickable" id="followingBtn"
+                        aria-label="View following">
+                        <strong id="followingCount">0</strong>
+                        <span>Following</span>
+                    </button>
+
+                </div>
+
+
+                <!-- ==========================================
+     DISCOVER PEOPLE / USER SEARCH
+========================================== -->
+
+                <!-- <section class="discover-section" id="discoverSection">
+
+                    <div class="discover-heading">
+                        <div>
+                            <p class="eyebrow">EXPAND YOUR NETWORK</p>
+                            <h2>Discover People</h2>
+                        </div>
+
+                        <span class="discover-icon">✧</span>
+                    </div>
+
+                    <div class="user-search-box">
+
+                        <span class="search-icon">⌕</span>
+
+                        <input type="search" id="userSearchInput" placeholder="Search by name or username..."
+                            autocomplete="off">
+
+                        <button type="button" id="clearSearchBtn" class="clear-search-btn" hidden
+                            aria-label="Clear search">
+                            ×
+                        </button>
+
+                    </div>
+
+                    <div id="userSearchHint" class="user-search-status">
+                        Search for people and discover new connections.
+                    </div>
+
+                    <div id="userSearchLoading" class="user-search-status" hidden>
+                        Searching people...
+                    </div>
+
+                    <div id="userSearchError" class="user-search-status search-error" hidden></div>
+
+                    <div id="userSearchEmpty" class="user-search-empty" hidden>
+                        <div class="empty-posts-icon">✧</div>
+                        <h3>No Users Found</h3>
+                        <p>Try searching with another name or username.</p>
+                    </div>
+
+                    <div id="userSearchResults" class="user-search-results"></div>
+
+                </section>
+
+ -->
+
+                <!-- BIO -->
+
+                <div class="profile-bio-section">
+
+                    <h2>About Me</h2>
+
+                    <p id="profileBio">
+                        No bio added yet.
+                    </p>
+
+                    <p id="profileEmail" class="email-text"></p>
+
+                </div>
+
+
+                <div class="profile-extra">
+                    <span class="gold-dot"></span>
+                    <span>Where Every Connection Matters.</span>
+                </div>
+
+
+                <!-- ==========================================
+     MY PROFILE TABS
+========================================== -->
+
+<div class="profile-tabs" role="tablist" aria-label="Profile content">
+
+    <button
+        type="button"
+        class="profile-tab active"
+        data-profile-tab="posts"
+        role="tab"
+        aria-selected="true"
+    >
+        <span>▦</span> Posts
+    </button>
+
+    <button
+        type="button"
+        class="profile-tab"
+        data-profile-tab="reels"
+        role="tab"
+        aria-selected="false"
+    >
+        <span>▷</span> Reels
+    </button>
+
+    <button
+        type="button"
+        class="profile-tab"
+        data-profile-tab="saved"
+        role="tab"
+        aria-selected="false"
+    >
+        <span>♡</span> Saved
+    </button>
+
+</div>
+
+
+<!-- POSTS PANEL -->
+
+<section
+    class="my-posts-section profile-tab-panel active"
+    id="postsPanel"
+    data-profile-panel="posts"
+>
+
+    <div class="posts-section-heading">
+        <div>
+            <p class="eyebrow">YOUR ACTIVITY</p>
+            <h2>My Posts</h2>
+        </div>
+
+        <div class="posts-total">
+            <strong id="myPostsCount">0</strong>
+            <span>Posts</span>
+        </div>
+    </div>
+
+    <div id="postsLoading" class="posts-status">
+        Loading your posts...
+    </div>
+
+    <div id="postsError" class="posts-status posts-error" hidden></div>
+
+    <div id="emptyPosts" class="empty-posts" hidden>
+        <div class="empty-posts-icon">✧</div>
+        <h3>No Posts Yet</h3>
+        <p>
+            Your shared moments will appear here.
+            Start creating your first post!
+        </p>
+    </div>
+
+    <div id="postsGrid" class="posts-grid"></div>
+
+</section>
+
+
+<!-- REELS PANEL -->
+
+<section
+    class="my-posts-section profile-tab-panel"
+    id="reelsPanel"
+    data-profile-panel="reels"
+    hidden
+>
+
+    <div class="posts-section-heading">
+        <div>
+            <p class="eyebrow">YOUR VIDEOS</p>
+            <h2>My Reels</h2>
+        </div>
+
+        <div class="posts-total">
+            <strong id="myReelsCount">0</strong>
+            <span>Reels</span>
+        </div>
+    </div>
+
+    <div id="reelsLoading" class="posts-status" hidden>
+        Loading your reels...
+    </div>
+
+    <div id="reelsError" class="posts-status posts-error" hidden></div>
+
+    <div id="emptyReels" class="empty-posts" hidden>
+        <div class="empty-posts-icon">▷</div>
+        <h3>No Reels Yet</h3>
+        <p>Your uploaded reels will appear here.</p>
+    </div>
+
+    <div id="reelsGrid" class="posts-grid"></div>
+
+</section>
+
+
+<!-- SAVED PANEL -->
+
+<section
+    class="my-posts-section profile-tab-panel"
+    id="savedPanel"
+    data-profile-panel="saved"
+    hidden
+>
+
+    <div class="posts-section-heading">
+        <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>Saved Posts</h2>
+        </div>
+
+        <div class="posts-total">
+            <strong id="savedPostsCount">0</strong>
+            <span>Saved</span>
+        </div>
+    </div>
+
+    <div id="savedLoading" class="posts-status" hidden>
+        Loading saved posts...
+    </div>
+
+    <div id="savedError" class="posts-status posts-error" hidden></div>
+
+    <div id="emptySaved" class="empty-posts" hidden>
+        <div class="empty-posts-icon">♡</div>
+        <h3>No Saved Posts</h3>
+        <p>Posts you bookmark will appear here.</p>
+    </div>
+
+    <div id="savedGrid" class="posts-grid"></div>
+
+</section>
+
+                <!-- EDIT PROFILE FORM -->
+
+                <section id="editProfileSection" class="edit-section" hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">PERSONAL DETAILS</p>
+                            <h2>Edit Your Profile</h2>
+                        </div>
+
+                        <button id="closeEditBtn" class="close-btn" type="button">
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <form id="editProfileForm">
+
+                        <label for="editName">Full Name</label>
+
+                        <input type="text" id="editName" maxlength="50" required>
+
+
+                        <label for="editUsername">Username</label>
+
+                        <input type="text" id="editUsername" minlength="3" maxlength="20" required>
+
+
+                        <label for="editBio">Bio</label>
+
+                        <textarea id="editBio" maxlength="160" rows="4"
+                            placeholder="Tell something about yourself..."></textarea>
+
+
+                        <div class="character-count">
+                            <span id="bioCount">0</span>/160
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="button" id="cancelEditBtn" class="cancel-btn">
+                                Cancel
+                            </button>
+
+                            <button type="submit" id="saveProfileBtn" class="save-btn">
+                                Save Changes →
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- GLOBAL MESSAGE -->
+
+                <div id="messageBox" class="message-box" hidden></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOLLOWERS / FOLLOWING MODAL -->
+
+    <div id="followModal" class="follow-modal" hidden>
+
+        <div class="follow-modal-overlay" id="followModalOverlay"></div>
+
+        <div class="follow-modal-content" role="dialog" aria-modal="true" aria-labelledby="followModalTitle">
+
+            <div class="follow-modal-header">
+
+                <div>
+                    <p class="eyebrow">YOUR CONNECTIONS</p>
+                    <h2 id="followModalTitle">Followers</h2>
+                </div>
+
+                <button type="button" id="closeFollowModal" class="follow-modal-close"
+                    aria-label="Close followers list">
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- FOLLOW LIST LOADING -->
+
+            <div id="followListLoading" class="follow-list-status" hidden>
+                Loading connections...
+            </div>
+
+
+            <!-- FOLLOW LIST ERROR -->
+
+            <div id="followListError" class="follow-list-status follow-list-error" hidden></div>
+
+
+            <!-- EMPTY FOLLOW LIST -->
+
+            <div id="emptyFollowList" class="follow-list-empty" hidden>
+                <div class="empty-posts-icon">✧</div>
+                <h3 id="emptyFollowTitle">No Followers Yet</h3>
+                <p id="emptyFollowText">
+                    Your connections will appear here.
+                </p>
+            </div>
+
+
+            <!-- FOLLOWERS / FOLLOWING USERS -->
+
+            <div id="followList" class="follow-list"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- POST DETAIL MODAL -->
+
+    <div id="postModal" class="post-modal" hidden>
+
+        <div class="post-modal-overlay" id="postModalOverlay"></div>
+
+        <div class="post-modal-content">
+
+            <button type="button" id="closePostModal" class="post-modal-close" aria-label="Close post">
+                ×
+            </button>
+
+            <div id="postModalBody"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 AURIVA. All rights reserved.
+    </footer>
+    <script src="js/sidebar.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

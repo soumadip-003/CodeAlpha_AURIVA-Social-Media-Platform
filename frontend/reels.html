@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reels | AURIVA</title>
+
+    <!-- Global Theme Script -->
+    <script src="js/theme.js"></script>
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- Reels Styles -->
+    <link rel="stylesheet" href="css/reels.css">
+
+    <!-- Global Theme CSS - Keep Last -->
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+    <div id="sidebarMount" hidden></div>
+
+    <main class="reels-page">
+
+        <header class="reels-header">
+            <h2>Reels</h2>
+
+            <button id="openReelUpload">
+                + Create Reel
+            </button>
+        </header>
+
+        <section id="reelsContainer" class="reels-container">
+
+            <div class="reels-loading">
+                Loading Reels...
+            </div>
+
+        </section>
+
+    </main>
+
+<!-- REEL COMMENTS MODAL -->
+
+<div id="reelCommentsModal" class="reel-comments-modal" hidden>
+
+    <div class="reel-comments-overlay"></div>
+
+    <div class="reel-comments-content">
+
+        <div class="reel-comments-header">
+
+            <h2>Comments</h2>
+
+            <button id="closeReelComments">×</button>
+
+        </div>
+
+        <div id="reelCommentsList" class="reel-comments-list">
+
+            <p class="comments-loading">Loading comments...</p>
+
+        </div>
+
+        <form id="reelCommentForm" class="reel-comment-form">
+
+            <input
+                type="text"
+                id="reelCommentInput"
+                placeholder="Add a comment..."
+                maxlength="1000"
+                required
+            >
+
+            <button type="submit">Post</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+    <!-- REEL UPLOAD MODAL -->
+
+    <div id="reelUploadModal" class="reel-upload-modal" hidden>
+
+        <div class="reel-upload-content">
+
+            <button id="closeReelUpload" class="close-reel-modal">
+                ×
+            </button>
+
+            <h2>Create Reel</h2>
+
+            <form id="reelUploadForm">
+
+                <label>Select Video</label>
+
+                <input
+                    type="file"
+                    id="reelVideo"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    required
+                >
+
+                <label>Caption</label>
+
+                <textarea
+                    id="reelCaption"
+                    placeholder="Write a caption..."
+                    maxlength="2200"
+                ></textarea>
+
+                <button type="submit">
+                    Upload Reel
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/reels.js"></script>
+
+</body>
+</html>

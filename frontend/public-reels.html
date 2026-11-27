@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+
+    <title>Reels | AURIVA</title>
+    <script src="js/theme.js"></script>
+
+<link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/public-profile.css">
+
+    <style>
+        /* ==========================================
+           PUBLIC REELS PAGE
+        ========================================== */
+
+        .public-reels-page {
+            width: min(1100px, 94%);
+            margin: 0 auto;
+            padding: 25px 0 50px;
+        }
+
+        .reels-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .reels-page-header h1 {
+            font-size: 25px;
+        }
+
+        .reels-back-link {
+            color: inherit;
+            text-decoration: none;
+            padding: 9px 15px;
+            border: 1px solid rgba(128,128,128,.3);
+            border-radius: 8px;
+        }
+
+        .public-reels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .public-reel-card {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #111;
+            cursor: pointer;
+        }
+
+        .public-reel-card video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .public-reel-card-overlay {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 35px 12px 12px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,0,0,.85));
+            pointer-events: none;
+        }
+
+        .public-reel-card-caption {
+            font-size: 13px;
+            margin: 0 0 8px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .public-reel-card-stats {
+            display: flex;
+            gap: 13px;
+            font-size: 12px;
+        }
+
+        .public-reels-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 15px;
+            color: #888;
+        }
+
+        /* ==========================================
+           REEL DETAILS MODAL
+        ========================================== */
+
+        .reel-detail-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .reel-detail-modal.show {
+            display: flex;
+        }
+
+        .reel-detail-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,.85);
+        }
+
+        .reel-detail-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            width: min(1000px, 96vw);
+            height: min(760px, 90vh);
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--card-bg, #171717);
+            color: var(--text-color, #fff);
+        }
+
+        .reel-detail-video {
+            min-width: 0;
+            background: #050505;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reel-detail-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .reel-detail-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .reel-detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid rgba(128,128,128,.25);
+        }
+
+        .reel-detail-header button {
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        .reel-detail-body {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .reel-detail-body p {
+            overflow-wrap: anywhere;
+        }
+
+        /* ==========================================
+           REEL STATS
+        ========================================== */
+
+        .reel-detail-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 12px 0;
+            margin: 12px 0;
+            border-top: 1px solid rgba(128,128,128,.25);
+            border-bottom: 1px solid rgba(128,128,128,.25);
+            font-size: 13px;
+        }
+
+        /* ==========================================
+           REEL COMMENTS
+        ========================================== */
+
+        .reel-detail-comment {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 15px 0;
+            min-width: 0;
+        }
+
+        /* Commenter's Profile Picture - FIXED SIZE */
+
+        .reel-detail-comment > img,
+        .reel-detail-comment > .avatar-placeholder {
+            display: block;
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px;
+            min-height: 38px;
+            max-width: 38px;
+            max-height: 38px;
+            flex: 0 0 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        .reel-detail-comment-content {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .reel-detail-comment-content p {
+            margin: 5px 0;
+        }
+
+        /* ==========================================
+           REEL REPLIES
+        ========================================== */
+
+        .reel-detail-reply {
+            margin: 10px 0 10px 15px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(128,128,128,.35);
+            font-size: 13px;
+            min-width: 0;
+        }
+
+        .reel-detail-comment-form,
+        .reel-detail-reply-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .reel-detail-comment-form input,
+        .reel-detail-reply-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid rgba(128,128,128,.35);
+            border-radius: 8px;
+            background: transparent;
+            color: inherit;
+        }
+
+        .reel-detail-comment-form button,
+        .reel-detail-reply-form button,
+        .reel-like-button {
+            border: 0;
+            border-radius: 8px;
+            padding: 9px 13px;
+            background: #d9b76f;
+            color: white;
+            cursor: pointer;
+        }
+
+        .reel-reply-toggle {
+            border: 0;
+            background: transparent;
+            color: #d9b76f;
+            cursor: pointer;
+            padding: 4px 0;
+        }
+
+        /* ==========================================
+           REEL CREATOR / AVATAR
+        ========================================== */
+
+        .reel-detail-creator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reel-detail-creator img,
+        .reel-detail-creator .avatar-placeholder {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            min-height: 38px;
+            max-width: 38px;
+            max-height: 38px;
+            flex: 0 0 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        .reel-detail-creator small {
+            display: block;
+            color: #999;
+        }
+
+        /* ==========================================
+           DESKTOP - COMMENTS AT BOTTOM
+        ========================================== */
+
+        @media (min-width: 701px) {
+
+            .reel-detail-info {
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            .reel-detail-body {
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                min-height: 0;
+            }
+
+            .reel-detail-main-content {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                padding-bottom: 12px;
+            }
+
+            .reel-detail-comments-section {
+                display: flex;
+                flex-direction: column;
+                flex-shrink: 0;
+                max-height: 45%;
+                min-height: 120px;
+                border-top: 1px solid rgba(128,128,128,.25);
+                padding-top: 10px;
+            }
+
+            .reel-detail-comments-section h4 {
+                flex-shrink: 0;
+                margin: 0 0 8px;
+            }
+
+            #reelCommentsList {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                padding-right: 5px;
+            }
+
+            .reel-detail-comment-form {
+                flex-shrink: 0;
+                margin-top: 10px;
+            }
+        }
+
+        /* ==========================================
+           MOBILE RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .public-reels-grid {
+                gap: 7px;
+            }
+
+            .public-reel-card {
+                border-radius: 6px;
+            }
+
+            .reel-detail-modal {
+                padding: 7px;
+            }
+
+            .reel-detail-content {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                height: 95vh;
+                overflow-y: auto;
+            }
+
+            .reel-detail-video {
+                flex: 0 0 42%;
+                min-height: 220px;
+            }
+
+            .reel-detail-info {
+                flex: 1;
+                min-height: 0;
+            }
+
+            /* Keep comment avatars small on mobile too */
+
+            .reel-detail-comment > img,
+            .reel-detail-comment > .avatar-placeholder {
+                width: 38px !important;
+                height: 38px !important;
+                min-width: 38px;
+                min-height: 38px;
+                max-width: 38px;
+                max-height: 38px;
+                flex: 0 0 38px;
+            }
+        }
+
+/* ==========================================
+   MOBILE - BACK TO PROFILE ICON
+========================================== */
+
+@media (max-width: 700px) {
+
+    .reels-page-header {
+        gap: 10px;
+    }
+
+    .reels-back-link {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        padding: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 0;
+        border-radius: 50%;
+    }
+
+    .reels-back-link::before {
+        content: "←";
+        font-size: 27px;
+        line-height: 1;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div id="sidebarMount" hidden></div>
+
+    <main class="public-reels-page">
+
+        <header class="reels-page-header">
+            <h1 id="reelsPageTitle">Reels</h1>
+
+            <a
+                href="public-profile.html"
+                id="backToPublicProfile"
+                class="reels-back-link">
+                Back to Profile
+            </a>
+        </header>
+
+        <div
+            id="publicReelsContainer"
+            class="public-reels-grid">
+
+            <p class="public-reels-message">
+                Loading reels...
+            </p>
+
+        </div>
+
+        <p
+            id="publicReelsMessage"
+            class="public-reels-message">
+        </p>
+
+    </main>
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/public-reels.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,404 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --black: #101010;
+    --dark: #171717;
+    --card: #1d1d1d;
+    --gold: #d6b875;
+    --gold-light: #ead6a5;
+    --ivory: #f5f1e8;
+    --muted: #999999;
+    --border: #353535;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* BRAND SECTION */
+
+.brand-section {
+    background:
+        radial-gradient(circle at 20% 20%, #343026 0%, transparent 35%),
+        linear-gradient(145deg, #171717, #0d0d0d);
+    padding: 65px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+.brand-section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    letter-spacing: 8px;
+    color: var(--gold-light);
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.brand-message {
+    margin-top: 105px;
+    max-width: 450px;
+}
+
+.gold-line {
+    width: 55px;
+    height: 2px;
+    display: block;
+    background: var(--gold);
+    margin-bottom: 25px;
+}
+
+.brand-message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.2;
+    color: var(--ivory);
+}
+
+.brand-message p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 360px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.copyright {
+    position: absolute;
+    bottom: 35px;
+    color: #777;
+    font-size: 12px;
+}
+
+/* FORM SECTION */
+
+.form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 30px;
+    background: var(--black);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.welcome-text {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.welcome-text h2,
+#dashboardPreview h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    font-weight: 500;
+}
+
+.welcome-text > p:last-child,
+#dashboardPreview > p:not(.eyebrow) {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* TABS */
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #1b1b1b;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 28px;
+}
+
+.tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 13px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.tab.active {
+    background: var(--gold);
+    color: #171717;
+    font-weight: 700;
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 9px;
+    color: #dedede;
+}
+
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    background: var(--dark);
+    color: var(--ivory);
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #707070;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px #d6b87518;
+}
+
+.form-group small {
+    display: block;
+    color: #888;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+/* BUTTON */
+
+.submit-btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 6px;
+    background: var(--gold);
+    color: #171717;
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 8px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.submit-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.switch-text {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 27px;
+}
+
+.switch-text button {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+/* MESSAGES */
+
+.message-box {
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.message-box.error {
+    color: #ffb8b8;
+    background: #572525;
+    border: 1px solid #8c4141;
+}
+
+.message-box.success {
+    color: #c5f2cf;
+    background: #1c4329;
+    border: 1px solid #397b4c;
+}
+
+/* LOGGED IN VIEW */
+
+#dashboardPreview {
+    text-align: center;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+#dashboardPreview .submit-btn {
+    margin-top: 35px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-section {
+        display: none;
+    }
+
+    .form-section {
+        min-height: 100vh;
+        padding: 35px 22px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 55px;
+    }
+
+    .mobile-brand .brand-logo {
+        width: 43px;
+        height: 43px;
+        font-size: 27px;
+        margin: 0;
+    }
+
+    .mobile-brand h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--gold-light);
+        letter-spacing: 4px;
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-text h2 {
+        font-size: 31px;
+    }
+
+    .auth-card {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================
+   PROFILE PAGE LINK
+========================================== */
+
+.profile-link {
+    display: inline-block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 13px 20px;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #d9b76f;
+    background: transparent;
+
+    border: 1px solid #d9b76f;
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.profile-link:hover {
+    background: #d9b76f;
+    color: #0b0b0b;
+    transform: translateY(-2px);
+}
